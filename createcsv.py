@@ -1,26 +1,29 @@
 import csv
 import os
 
-# 1. On demande les infos
+# 1. Vérification de l'âge (doit être un nombre)
+while True:
+    age = input("Entre ton âge : ")
+    if age.isdigit(): # On vérifie que c'est bien des chiffres
+        break
+    else:
+        print("Erreur : L'âge doit être un nombre (ex: 25).")
+
 nom = input("Entre ton nom : ")
 prenom = input("Entre ton prénom : ")
-age = input("Entre ton âge : ")
 
+# On retire "workspace" et "mypoc" car tu es déjà dedans !
 nom_fichier = "donnees_utilisateur.csv"
 
-# 2. On vérifie si le fichier existe déjà pour savoir s'il faut mettre les titres
+# 3. Écriture dans le fichier
 fichier_existe = os.path.isfile(nom_fichier)
 
-# 3. On écrit dans le fichier
-# Note : on utilise delimiter=';' pour qu'Excel sépare bien les colonnes tout seul
 with open(nom_fichier, mode='a', newline='', encoding='utf-8-sig') as fichier:
     writer = csv.writer(fichier, delimiter=';')
     
-    # Si le fichier est nouveau, on ajoute la ligne de titres
     if not fichier_existe:
         writer.writerow(["NOM", "PRÉNOM", "ÂGE"])
     
-    # On ajoute les données de l'utilisateur
     writer.writerow([nom, prenom, age])
 
-print(f"Terminé ! Ouvre à nouveau {nom_fichier} avec Excel, tu verras la différence.")
+print(f"Terminé ! Le fichier est bien dans : {nom_fichier}")
