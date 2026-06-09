@@ -12,12 +12,12 @@ try:
     )
     cursor = conn.cursor()
 
-    # 2. On cherche l'ID du client avec son e-mail
+    #  On cherche l'ID du client avec son e-mail
     sql = "SELECT id FROM utilisateurs WHERE email = %s"
     cursor.execute(sql, (emailtemp,))
     result = cursor.fetchone()
 
-    # 🚨 SÉCURITÉ : On vérifie si le client existe bel et vu avant de continuer
+    # On vérifie si le client existe bel avant de continuer
     if result:
         id_client = result[0]
         print(f"Client trouvé ! (ID : {id_client})")
@@ -44,7 +44,7 @@ try:
         cursor.execute(sql_update, valeurs)
         conn.commit()
 
-        # 🔍 SÉCURITÉ : On vérifie si MySQL a vraiment trouvé et modifié une ligne
+        # On vérifie si MySQL a vraiment trouvé et modifié une ligne
         if cursor.rowcount > 0:
             print(f"Le solde du compte '{choix_compte}' a été mis à jour avec succès !")
         else:
