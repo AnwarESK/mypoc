@@ -1,4 +1,6 @@
 from flask import Flask, request, jsonify
+from dotenv import load_dotenv
+load_dotenv()
 import mysql.connector
 import os
 import csv
@@ -9,10 +11,10 @@ app = Flask(__name__)
 # Fonction rapide pour éviter de réécrire la connexion à chaque fois
 def get_db_connection():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="admin123",
-        database="mon_projet"
+        host="DB_HOST",
+        user="DB_USER",
+        password="DB_PASSWORD",
+        database="DB_NAME"
     )
 
 @app.route('/')
