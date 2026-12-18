@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 from dotenv import load_dotenv
 load_dotenv()
 import mysql.connector
@@ -7,14 +8,15 @@ import csv
 import re
 
 app = Flask(__name__)
+CORS(app)  # autorise Angular (localhost:4200) à appeler cette API
 
 # Fonction rapide pour éviter de réécrire la connexion à chaque fois
 def get_db_connection():
     return mysql.connector.connect(
-        host="DB_HOST",
-        user="DB_USER",
-        password="DB_PASSWORD",
-        database="DB_NAME"
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME")
     )
 
 @app.route('/')
@@ -114,7 +116,7 @@ def create_compte():
         compte_existe = cursor.fetchone()
         
         if compte_existe:
-            return jsonify({"erreur": f"Ce client possède déjà un compte {type_de_compte} !"}, 400)
+            return jsonify({"erreur": f"Ce client possède déjà un compte {type_de_compte} !"}), 400
 
         # 4. Si tout est OK, on fait l'insertion
         sql_insert = "INSERT INTO compte (ID_CLIENT, Compte, SOLDE_COMPTE) VALUES (%s, %s, %s)"
@@ -215,7 +217,7 @@ def update_solde():
     nouveau_solde = donnees.get('nouveau_solde')
 
     # Sécurité : On vérifie que tous les champs sont présents
-    if not all([email_client, choix_compte, nouveau_solde]):
+    if not email_client or not choix_compte or nouveau_solde is None:
         return jsonify({"erreur": "Champs 'email', 'type_compte' et 'nouveau_solde' obligatoires."}), 400
 
     try:
