@@ -43,3 +43,28 @@ button {
 .type {
   font-weight: 600;
 }
+.entete {
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Le bloc logo + nom : les deux sont centrés l'un par rapport à l'autre */
+.marque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+}
+
+.logo {
+  height: 56px;
+  width: auto;
+}
+
+.nom {
+  margin: 0.4rem 0 0;
+  padding-left: 0.25em; /* compense l'espace ajouté après la dernière lettre */
+  font-size: 1rem;
+  letter-spacing: 0.25em;
+  color: #111;
+}

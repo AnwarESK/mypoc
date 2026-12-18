@@ -1,6 +1,12 @@
-<main>
-  <h1>Ma banque</h1>
 
+  <header class="entete">
+    <div class="marque">
+      <img src="logo.svg" alt="Logo CERES BANK" class="logo" />
+      <h1 class="nom">CERES BANK</h1>
+    </div>
+  </header>
+
+<main>
   <div class="recherche">
     <input #emailInput type="email" placeholder="Email du client" (keyup.enter)="rechercher(emailInput.value)" />
     <button (click)="rechercher(emailInput.value)">Voir les comptes</button>
